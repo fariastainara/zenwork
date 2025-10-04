@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenWork</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="fixed-header">
+        <nav>
+            <ul class="menu-left">
+                <li><a href="#">Home</a></li>
+                <li><a href="#problem">Problema</a></li>
+                <li><a href="#solution">Solução</a></li>
+            </ul>
+
+            <img src="images/logo.svg" alt="ZenWork Logo" class="logo">
+
+            <ul class="menu-right">
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#como-funciona">Como funciona</a></li>
+                <li><a href="#cadastro">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Principal -->
+    <section id="main">
+        <div class="main-content">
+            <img src="images/main.svg" alt="Imagem principal" class="main-image">
+            <div class="main-text">
+                <div class="typing-container">
+                    <h1 id="typing"></h1>
+                </div>
+                <p>O ZenWork é o app que sugere pausas inteligentes no momento certo, ajudando você a manter equilíbrio
+                    e
+                    energia ao longo do dia.</p>
+                <a href="#cadastro" class="cta-btn">Experimentar agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problema -->
+    <section id="problem">
+        <div class="problem-content">
+            <div class="problem-text">
+                <h2>Problema</h2>
+                <h2>Quando a pausa não funciona</h2>
+                <p>A maioria das pausas durante o trabalho não são eficazes. Isso leva ao cansaço, perda de foco e até
+                    burnout.
+                </p>
+            </div>
+            <img src="images/problem.svg" alt="Problema" class="problem-image">
+        </div>
+    </section>
+
+    <!-- Solução -->
+    <section id="solution">
+        <h2>Solução</h2>
+        <h2>Equilíbrio no ritmo certo</h2>
+        <p>Com base na sua atividade, o ZenWork identifica a hora certa para pequenas pausas de 1 a 5 minutos com:</p>
+        <div class="benefits">
+            <div class="card">
+                Alongamentos rápidos
+                <img src="images/solution_1.svg" alt="Alongamentos rápidos">
+            </div>
+            <div class="card">
+                Mini-meditações guiadas
+                <img src="images/solution_2.svg" alt="Mini-meditações guiadas">
+            </div>
+            <div class="card">
+                Técnicas de respiração
+                <img src="images/solution_3.svg" alt="Técnicas de respiração">
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section id="beneficios">
+        <h2>Benefícios</h2>
+        <h2>Para você. Para sua empresa.</h2>
+        <p>O ZenWork transforma pausas em ganhos reais: mais equilíbrio para profissionais e mais produtividade para
+            empresas.</p>
+
+        <div class="beneficios-cards">
+            <div class="benefit-card benefit-1">
+                <h3>Para profissionais</h3>
+                <h3>Mais foco, menos estresse e bem-estar integrado à rotina.</h3>
+            </div>
+            <div class="benefit-card benefit-2">
+                <h3>Para empresas</h3>
+                <h3>Redução do absenteísmo, mais engajamento e métricas de bem-estar.</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="como-funciona">
+        <div class="como-funciona-content">
+            <div class="como-funciona-text">
+                <h2>Como funciona</h2>
+                <h2>Comece em poucos passos</h2>
+                <p>Em apenas quatro etapas você configura sua experiência, recebe recomendações personalizadas e
+                    acompanha sua evolução de forma prática.</p>
+            </div>
+            <div class="como-funciona-steps">
+                <div class="step">
+                    <span>Baixe o app</span>
+                    <div class="circle">1</div>
+                </div>
+                <div class="step">
+                    <span>Configure seu perfil</span>
+                    <div class="circle">2</div>
+                </div>
+                <div class="step">
+                    <span>Receba notificações para pausas inteligentes</span>
+                    <div class="circle">3</div>
+                </div>
+                <div class="step">
+                    <span>Acompanhe seus resultados</span>
+                    <div class="circle">4</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário com Web3Forms -->
+    <section id="cadastro" class="cta">
+        <h2>Contato</h2>
+        <h2>Comece hoje sua jornada no ZenWork</h2>
+        <p>Experimente o ZenWork e conheça uma nova forma de organizar suas pausas e resultados.</p>
+        <form method="POST" id="form">
+            <input type="hidden" name="access_key" value="fdab176a-8493-4ffc-840f-5003b3d90a79">
+
+            <input type="text" name="name" placeholder="Seu nome" required>
+            <input type="email" name="email" placeholder="Seu e-mail" required>
+            <textarea name="message" placeholder="Sua mensagem" style="display: none;"></textarea>
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+            <button type="submit">Experimentar agora</button>
+
+            <div id="result"></div>
+        </form>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <img src="images/footer.svg" alt="Logo ZenWork">
+        <p>© 2025 ZenWork. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const texts = ["Menos estresse.", "Mais foco.", "Mais produtividade."];
+        let count = 0;
+        let index = 0;
+        let currentText = '';
+        let letter = '';
+        const typingElement = document.getElementById('typing');
+
+        function type() {
+            if (count === texts.length) count = 0;
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+
+            typingElement.textContent = letter;
+            if (letter.length === currentText.length) {
+                setTimeout(() => {
+                    index = 0;
+                    count++;
+                    typingElement.textContent = '';
+                    setTimeout(type, 400);
+                }, 1500);
+            } else {
+                setTimeout(type, 100);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", type);
+
+        const form = document.getElementById('form');
+        const result = document.getElementById('result');
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Enviando...";
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+                .then(async (response) => {
+                    let json = await response.json();
+                    if (response.status == 200) {
+                        result.className = "sucesso";
+                        result.innerHTML = "Solicitação enviada com sucesso!";
+                    } else {
+                        result.className = "erro";
+                        result.innerHTML = json.message;
+                    }
+                })
+                .catch(error => {
+                    console.log(error);
+                    result.className = "erro";
+                    result.innerHTML = "Algo deu errado!";
+                })
+                .then(function () {
+                    form.reset();
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Experimentar agora";
+                    setTimeout(() => {
+                        result.className = "";
+                        result.style.display = "none";
+                    }, 3000);
+                });
+        });
+    </script>
+
+</body>
+
+</html>
